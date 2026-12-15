@@ -100,7 +100,7 @@ app.use((err, req, res, next) => {
 
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`Eagle Cleaning Co. backend listening on http://localhost:${PORT}`);
+    console.log(`Pure Cleaning backend listening on http://localhost:${PORT}`);
   });
 }
 

@@ -3,19 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clean Eagle Admin</title>
+    <title>Pure Cleaning Admin</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #f4f8f6;
+        --bg: #F5F8FA;
         --panel: #ffffff;
-        --primary: #0d7a5d;
-        --primary-dark: #095d47;
-        --line: #dfeae4;
-        --text: #1d2826;
-        --muted: #5b6b66;
+        --primary: #10798D;
+        --primary-dark: #123B5D;
+        --aqua: #35B9D0;
+        --line: #D7E8EE;
+        --text: #172B3A;
+        --muted: #4C6878;
       }
 
       * { box-sizing: border-box; }
@@ -32,7 +34,7 @@
       }
 
       header {
-        background: #0d201b;
+        background: #123B5D;
         color: #fff;
       }
 
@@ -51,14 +53,19 @@
         font-weight: 700;
       }
 
-      .brand-mark {
+      .brand-logo-chip {
         display: inline-flex;
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
         align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, var(--primary), #2ca57d);
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 6px 10px;
+        line-height: 0;
+      }
+
+      .brand-logo-chip img {
+        height: 34px;
+        width: auto;
+        display: block;
       }
 
       .nav-links {
@@ -68,7 +75,7 @@
       }
 
       .nav-links a {
-        color: #d8efe9;
+        color: #BFE7F0;
         text-decoration: none;
       }
 
@@ -128,7 +135,7 @@
         display: inline-block;
         padding: 0.45rem 0.75rem;
         border-radius: 999px;
-        background: #eaf7f2;
+        background: #EAF7FA;
         color: var(--primary-dark);
         font-weight: 700;
       }
@@ -171,6 +178,9 @@
           align-items: flex-start;
           padding: 1rem 0;
         }
+        .brand-logo-chip img {
+          height: 28px;
+        }
       }
     </style>
   </head>
@@ -178,8 +188,10 @@
     <header>
       <div class="container topbar">
         <div class="brand">
-          <span class="brand-mark">EC</span>
-          <span>Eagle Cleaning Co. Admin</span>
+          <span class="brand-logo-chip">
+            <img src="logo.svg" alt="Pure Cleaning logo" width="420" height="112" />
+          </span>
+          <span>Pure Cleaning Admin</span>
         </div>
         <nav class="nav-links" aria-label="Admin navigation">
           <a href="/">Back to site</a>
