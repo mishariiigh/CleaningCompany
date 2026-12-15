@@ -1,6 +1,13 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const { submitQuoteRequest, listSubmissions } = require('../controllers/contactController');
+const {
+  submitQuoteRequest,
+  listSubmissions,
+  updateQuoteStatus,
+  updateQuoteNotes,
+  softDeleteQuote,
+  restoreQuote,
+} = require('../controllers/contactController');
 const { getAdminConfig, isValidAdminSession } = require('../utils/adminSession');
 
 const router = express.Router();
@@ -32,5 +39,12 @@ router.post('/', submitLimiter, submitQuoteRequest);
 
 // GET /api/contact  -> admin-only access
 router.get('/', requireAdmin, listSubmissions);
+
+// Quote management (admin-only). Internal notes are only ever returned here,
+// behind authentication; the public POST above never accepts or returns them.
+router.patch('/:id/status', requireAdmin, updateQuoteStatus);
+router.patch('/:id/notes', requireAdmin, updateQuoteNotes);
+router.delete('/:id', requireAdmin, softDeleteQuote);
+router.post('/:id/restore', requireAdmin, restoreQuote);
 
 module.exports = router;
