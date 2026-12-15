@@ -14,10 +14,15 @@
         --panel: #ffffff;
         --primary: #10798D;
         --primary-dark: #123B5D;
+        --navy-dark: #0C2C47;
         --aqua: #35B9D0;
+        --ice: #EAF7FA;
+        --green: #20A878;
+        --green-dark: #14724F;
         --line: #D7E8EE;
         --text: #172B3A;
         --muted: #4C6878;
+        --error: #B42318;
       }
 
       * { box-sizing: border-box; }
@@ -26,6 +31,11 @@
         font-family: 'Inter', sans-serif;
         background: var(--bg);
         color: var(--text);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 2px;
       }
 
       .container {
@@ -79,29 +89,55 @@
         text-decoration: none;
       }
 
+      .logout-button {
+        font: inherit;
+        font-weight: 700;
+        background: transparent;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 10px;
+        padding: 0.5rem 0.9rem;
+        cursor: pointer;
+      }
+
+      .logout-button:hover { border-color: var(--aqua); color: var(--aqua); }
+
       .page {
         padding: 2rem 0 4rem;
       }
 
+      /* Summary cards */
       .summary-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.25rem;
       }
 
       .summary-card {
+        font: inherit;
+        text-align: left;
         background: var(--panel);
         border: 1px solid var(--line);
         border-radius: 18px;
         padding: 1.3rem;
-        box-shadow: 0 12px 26px rgba(10, 23, 18, 0.04);
+        box-shadow: 0 12px 26px rgba(18, 59, 93, 0.04);
+        cursor: pointer;
+        color: inherit;
+      }
+
+      .summary-card:hover { border-color: var(--aqua); }
+
+      .summary-card[aria-pressed="true"] {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(53, 185, 208, 0.25);
       }
 
       .summary-card span {
         display: block;
         color: var(--muted);
         margin-bottom: 0.6rem;
+        font-weight: 600;
       }
 
       .summary-card strong {
@@ -113,7 +149,7 @@
         background: var(--panel);
         border: 1px solid var(--line);
         border-radius: 20px;
-        box-shadow: 0 12px 26px rgba(10, 23, 18, 0.04);
+        box-shadow: 0 12px 26px rgba(18, 59, 93, 0.04);
         overflow: hidden;
       }
 
@@ -124,22 +160,127 @@
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
+        flex-wrap: wrap;
       }
 
       .panel-head h2 {
         margin: 0;
         font-size: 1.3rem;
+        color: var(--primary-dark);
       }
 
+      /* Toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        align-items: end;
+        padding: 1.1rem 1.3rem;
+        border-bottom: 1px solid var(--line);
+        background: #FBFDFE;
+      }
+
+      .field {
+        display: grid;
+        gap: 0.4rem;
+        font-weight: 600;
+        color: var(--primary-dark);
+        font-size: 0.9rem;
+      }
+
+      .field.grow { flex: 1 1 220px; }
+      .field select, .field input, textarea {
+        padding: 0.65rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font: inherit;
+        font-weight: 400;
+        color: var(--text);
+        background: #fff;
+        width: 100%;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+
+      .result-count {
+        padding: 0.7rem 1.3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* Dashboard message + undo */
+      .dashboard-message {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding: 0.85rem 1.3rem;
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .dashboard-message.success { background: #EAF7EE; color: var(--green-dark); }
+      .dashboard-message.error { background: #FDECEA; color: var(--error); }
+
+      .load-error {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding: 1rem 1.3rem;
+        background: #FDECEA;
+        color: var(--error);
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* Buttons */
+      .btn {
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--primary-dark);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn:hover:not(:disabled) { border-color: var(--aqua); }
+      .btn.primary { background: var(--aqua); color: var(--navy-dark); border-color: transparent; }
+      .btn.success { background: #E2F4EB; color: var(--green-dark); border-color: #BFE6D2; }
+      .btn.danger { background: #ffffff; color: var(--error); border-color: #F3C2BB; }
+      .btn.danger-solid { background: var(--error); color: #ffffff; border-color: transparent; }
+      .btn.ghost { background: var(--bg); }
+      .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+      /* Status badges */
       .status-badge {
         display: inline-block;
-        padding: 0.45rem 0.75rem;
+        padding: 0.35rem 0.7rem;
         border-radius: 999px;
-        background: #EAF7FA;
-        color: var(--primary-dark);
+        border: 1px solid transparent;
         font-weight: 700;
+        font-size: 0.82rem;
+        white-space: nowrap;
       }
 
+      .status-new { background: var(--ice); color: var(--navy-dark); border-color: #BFE3EE; }
+      .status-accepted { background: #CDEFF5; color: var(--navy-dark); }
+      .status-in_progress { background: #DDF3E9; color: var(--green-dark); }
+      .status-completed { background: var(--green); color: #ffffff; }
+      .status-declined { background: #FDECEA; color: var(--error); }
+      .status-deleted { background: #EDF1F4; color: var(--muted); }
+
+      /* Table */
       .table-wrap {
         overflow-x: auto;
       }
@@ -164,15 +305,113 @@
         letter-spacing: 0.08em;
       }
 
+      .customer-cell strong { color: var(--primary-dark); }
+      .customer-cell small a, .phone-cell a { color: var(--primary); text-decoration: none; }
+      .customer-cell small a:hover, .phone-cell a:hover { text-decoration: underline; }
+
+      .row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        min-width: 180px;
+      }
+
       .empty {
         padding: 2rem 1.3rem;
         color: var(--muted);
+        text-align: center;
       }
 
+      /* Modals */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 44, 71, 0.55);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 1rem;
+        overflow-y: auto;
+        z-index: 50;
+      }
+
+      .modal-overlay[hidden] { display: none; }
+
+      .modal-panel {
+        background: #ffffff;
+        border-radius: 20px;
+        max-width: 640px;
+        width: 100%;
+        padding: 1.8rem;
+        margin: 4vh 0;
+        box-shadow: 0 24px 60px rgba(12, 44, 71, 0.35);
+      }
+
+      .modal-panel h2 {
+        margin: 0 0 0.4rem;
+        color: var(--primary-dark);
+        font-size: 1.4rem;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.9rem 1.5rem;
+        margin: 1.2rem 0;
+      }
+
+      .details-grid dt {
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+      }
+
+      .details-grid dd {
+        margin: 0.15rem 0 0;
+        font-weight: 600;
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+
+      .details-message {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1rem 1.1rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .details-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.2rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .notes-status {
+        min-height: 1.4rem;
+        margin: 0.5rem 0 0;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .notes-status.success { color: var(--green-dark); }
+      .notes-status.error { color: var(--error); }
+
       @media (max-width: 760px) {
-        .summary-grid {
-          grid-template-columns: 1fr;
-        }
         .topbar {
           flex-direction: column;
           align-items: flex-start;
@@ -180,6 +419,26 @@
         }
         .brand-logo-chip img {
           height: 28px;
+        }
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .summary-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .toolbar-actions {
+          margin-left: 0;
+          width: 100%;
+        }
+        .toolbar-actions .btn { flex: 1; }
+      }
+
+      @media (max-width: 420px) {
+        .summary-grid {
+          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -195,6 +454,7 @@
         </div>
         <nav class="nav-links" aria-label="Admin navigation">
           <a href="/">Back to site</a>
+          <button id="logout-button" class="logout-button" type="button" hidden>Logout</button>
         </nav>
       </div>
     </header>
@@ -203,49 +463,113 @@
       <div class="container">
         <div id="login-panel" class="panel" style="padding:2rem; max-width: 480px; margin: 0 auto; display:none;">
           <h2 style="margin-top:0;">Admin login</h2>
-          <p style="color: var(--muted); margin-bottom: 1.5rem;">Use the business admin password to access lead submissions.</p>
+          <p style="color: var(--muted); margin-bottom: 1.5rem;">Use the business admin password to manage quote requests.</p>
           <form id="admin-login-form">
             <label style="display:grid; gap:0.5rem; margin-bottom:1rem; font-weight:600;">
               <span>Password</span>
-              <input id="admin-password" type="password" placeholder="Enter admin password" required style="padding: 0.9rem 1rem; border:1px solid var(--line); border-radius:12px; font:inherit;" />
+              <input id="admin-password" type="password" placeholder="Enter admin password" required autocomplete="current-password" style="padding: 0.9rem 1rem; border:1px solid var(--line); border-radius:12px; font:inherit;" />
             </label>
-            <button type="submit" style="width:100%; background: var(--primary); color:#fff; border:none; border-radius:12px; padding: 0.9rem 1rem; font:inherit; font-weight:700; cursor:pointer;">Login</button>
-            <div id="login-status" style="min-height: 1.5rem; margin-top: 1rem; font-weight: 600; color: var(--muted);"></div>
+            <button type="submit" id="login-button" style="width:100%; background: var(--primary); color:#fff; border:none; border-radius:12px; padding: 0.9rem 1rem; font:inherit; font-weight:700; cursor:pointer;">Login</button>
+            <div id="login-status" style="min-height: 1.5rem; margin-top: 1rem; font-weight: 600; color: var(--muted);" role="status" aria-live="polite"></div>
           </form>
         </div>
 
         <div id="admin-content" style="display:none;">
-          <div class="summary-grid">
-            <div class="summary-card">
-              <span>Total leads</span>
-              <strong id="total-leads">0</strong>
-            </div>
-            <div class="summary-card">
-              <span>Recent service</span>
-              <strong id="top-service">—</strong>
-            </div>
-            <div class="summary-card">
-              <span>Last received</span>
-              <strong id="last-date">—</strong>
-            </div>
+          <div class="summary-grid" id="summary-grid">
+            <button type="button" class="summary-card" data-status-filter="all" aria-pressed="true">
+              <span>Total Quotes</span>
+              <strong id="count-total">0</strong>
+            </button>
+            <button type="button" class="summary-card" data-status-filter="new" aria-pressed="false">
+              <span>New</span>
+              <strong id="count-new">0</strong>
+            </button>
+            <button type="button" class="summary-card" data-status-filter="accepted" aria-pressed="false">
+              <span>Accepted</span>
+              <strong id="count-accepted">0</strong>
+            </button>
+            <button type="button" class="summary-card" data-status-filter="in_progress" aria-pressed="false">
+              <span>In Progress</span>
+              <strong id="count-in-progress">0</strong>
+            </button>
+            <button type="button" class="summary-card" data-status-filter="completed" aria-pressed="false">
+              <span>Completed</span>
+              <strong id="count-completed">0</strong>
+            </button>
+            <button type="button" class="summary-card" data-status-filter="declined" aria-pressed="false">
+              <span>Declined</span>
+              <strong id="count-declined">0</strong>
+            </button>
           </div>
 
-          <section class="panel">
+          <section class="panel" aria-labelledby="quotes-heading">
             <div class="panel-head">
-              <h2>Quote requests</h2>
-              <span class="status-badge">Live</span>
+              <h2 id="quotes-heading">Quote requests</h2>
+              <span class="status-badge status-new" id="view-badge">Active quotes</span>
             </div>
+
+            <div class="toolbar">
+              <label class="field grow">
+                <span>Search by name, email, or phone</span>
+                <input id="search-input" type="search" placeholder="Search quotes…" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Status</span>
+                <select id="status-filter">
+                  <option value="all">All statuses</option>
+                  <option value="new">New</option>
+                  <option value="accepted">Accepted</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                  <option value="declined">Declined</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Service</span>
+                <select id="service-filter">
+                  <option value="all">All services</option>
+                  <option value="Residential Cleaning">Residential Cleaning</option>
+                  <option value="Commercial Cleaning">Commercial Cleaning</option>
+                  <option value="Deep Cleaning">Deep Cleaning</option>
+                  <option value="Move In / Move Out">Move In / Move Out</option>
+                  <option value="Recurring Plan">Recurring Plan</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Sort by date</span>
+                <select id="sort-select">
+                  <option value="newest" selected>Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                </select>
+              </label>
+              <div class="toolbar-actions">
+                <button type="button" class="btn ghost" id="deleted-toggle" aria-pressed="false">Deleted Quotes (0)</button>
+                <button type="button" class="btn primary" id="export-csv">Export CSV</button>
+              </div>
+            </div>
+
+            <div id="load-error" class="load-error" hidden>
+              <span id="load-error-text">Failed to load quotes.</span>
+              <button type="button" class="btn danger" id="retry-button">Retry</button>
+            </div>
+
+            <div id="dashboard-message" class="dashboard-message" role="status" aria-live="polite" hidden>
+              <span id="dashboard-message-text"></span>
+              <button type="button" class="btn ghost" id="undo-button" hidden>Undo</button>
+            </div>
+
+            <p class="result-count" id="result-count" aria-live="polite"></p>
 
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Service</th>
-                    <th>Message</th>
-                    <th>Received</th>
+                    <th scope="col">Received</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="submission-body"></tbody>
@@ -256,107 +580,119 @@
       </div>
     </main>
 
+    <!-- Quote details modal -->
+    <div id="details-modal" class="modal-overlay" hidden>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="details-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="details-title">Quote Details</h2>
+            <span id="details-badge" class="status-badge status-new">New</span>
+          </div>
+          <button type="button" class="btn ghost" id="details-close">Close</button>
+        </div>
+
+        <dl class="details-grid">
+          <div>
+            <dt>Customer</dt>
+            <dd id="details-name">—</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a id="details-email" href="#">—</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a id="details-phone" href="#">—</a></dd>
+          </div>
+          <div>
+            <dt>Service</dt>
+            <dd id="details-service">—</dd>
+          </div>
+          <div>
+            <dt>Received</dt>
+            <dd id="details-received">—</dd>
+          </div>
+          <div>
+            <dt>Last updated</dt>
+            <dd id="details-updated">—</dd>
+          </div>
+        </dl>
+
+        <h3 style="color: var(--primary-dark); margin: 0 0 0.5rem;">Customer message</h3>
+        <div class="details-message" id="details-message-text">—</div>
+
+        <div style="margin-top: 1.4rem;">
+          <label for="details-notes" style="display:grid; gap:0.5rem; font-weight:600; color: var(--primary-dark);">
+            <span>Internal notes <span style="color: var(--muted); font-weight:400;">(only visible in admin)</span></span>
+            <textarea id="details-notes" rows="4" maxlength="5000" placeholder="Add an internal note about this quote…"></textarea>
+          </label>
+          <p id="notes-status" class="notes-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn success" id="save-notes">Save Notes</button>
+        </div>
+
+        <div class="details-actions" id="details-actions"></div>
+      </section>
+    </div>
+
+    <!-- Confirmation modal -->
+    <div id="confirm-modal" class="modal-overlay" hidden>
+      <section class="modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" style="max-width: 460px;">
+        <h2 id="confirm-title">Please confirm</h2>
+        <p id="confirm-message" style="color: var(--muted);"></p>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:flex-end; margin-top: 1.4rem;">
+          <button type="button" class="btn ghost" id="confirm-cancel">Cancel</button>
+          <button type="button" class="btn danger-solid" id="confirm-yes">Confirm</button>
+        </div>
+      </section>
+    </div>
+
     <script>
-      function showLogin() {
-        document.getElementById('login-panel').style.display = 'block';
-        document.getElementById('admin-content').style.display = 'none';
-      }
+      const STATUS_LABELS = {
+        new: 'New',
+        accepted: 'Accepted',
+        in_progress: 'In Progress',
+        completed: 'Completed',
+        declined: 'Declined',
+        deleted: 'Deleted',
+      };
+      const ACTION_STATUS = {
+        accept: 'accepted',
+        start: 'in_progress',
+        complete: 'completed',
+        decline: 'declined',
+      };
+      const ACTION_LABELS = {
+        view: 'View Details',
+        accept: 'Accept',
+        start: 'Start Job',
+        complete: 'Mark Completed',
+        decline: 'Decline',
+        delete: 'Delete',
+        restore: 'Restore',
+      };
+      const ACTION_CLASSES = {
+        view: 'ghost',
+        accept: 'primary',
+        start: 'success',
+        complete: 'success',
+        decline: 'danger',
+        delete: 'danger',
+        restore: 'primary',
+      };
 
-      function showAdmin() {
-        document.getElementById('login-panel').style.display = 'none';
-        document.getElementById('admin-content').style.display = 'block';
-      }
+      let allQuotes = [];
+      let deletedView = false;
+      let busyId = null;
+      let currentQuoteId = null;
+      let pendingUndo = null;
+      let undoTimer = null;
+      let confirmCallback = null;
+      let lastFocusedElement = null;
 
-      async function loginAdmin(event) {
-        event.preventDefault();
-        const input = document.getElementById('admin-password');
-        const status = document.getElementById('login-status');
-        const password = input.value.trim();
-
-        status.textContent = 'Checking password...';
-        status.style.color = 'var(--muted)';
-
-        try {
-          const response = await fetch('/api/admin/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password }),
-            credentials: 'same-origin'
-          });
-
-          const result = await response.json();
-
-          if (!response.ok || !result.ok) {
-            throw new Error(result.error || 'Invalid password');
-          }
-
-          status.textContent = 'Login successful.';
-          status.style.color = 'var(--primary-dark)';
-          showAdmin();
-          loadSubmissions();
-        } catch (error) {
-          status.textContent = error.message || 'Incorrect password.';
-          status.style.color = '#b42318';
-          input.focus();
-        }
-      }
-
-      async function loadSubmissions() {
-        try {
-          const response = await fetch('/api/contact', { credentials: 'same-origin' });
-          const result = await response.json();
-
-          if (!response.ok || !result.ok) {
-            if (response.status === 401) {
-              showLogin();
-              return;
-            }
-            throw new Error(result.error || 'Unable to load submissions');
-          }
-
-          const submissions = result.submissions || [];
-          const body = document.getElementById('submission-body');
-
-          showAdmin();
-
-          if (!submissions.length) {
-            body.innerHTML = '<tr><td colspan="6" class="empty">No quote requests yet.</td></tr>';
-            document.getElementById('total-leads').textContent = '0';
-            document.getElementById('top-service').textContent = '—';
-            document.getElementById('last-date').textContent = '—';
-            return;
-          }
-
-          const counts = {};
-          for (const item of submissions) {
-            counts[item.service] = (counts[item.service] || 0) + 1;
-          }
-
-          const topService = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-          const latest = submissions.slice().sort((a, b) => new Date(b.receivedAt) - new Date(a.receivedAt))[0];
-
-          document.getElementById('total-leads').textContent = submissions.length;
-          document.getElementById('top-service').textContent = topService ? topService[0] : '—';
-          document.getElementById('last-date').textContent = latest ? new Date(latest.receivedAt).toLocaleString() : '—';
-
-          body.innerHTML = submissions.slice().reverse().map((item) => `
-            <tr>
-              <td>${escapeHtml(item.name || '—')}</td>
-              <td>${escapeHtml(item.email || '—')}</td>
-              <td>${escapeHtml(item.phone || '—')}</td>
-              <td>${escapeHtml(item.service || '—')}</td>
-              <td>${escapeHtml(item.message || '—')}</td>
-              <td>${new Date(item.receivedAt).toLocaleString()}</td>
-            </tr>
-          `).join('');
-        } catch (error) {
-          document.getElementById('submission-body').innerHTML = '<tr><td colspan="6" class="empty">Failed to load submissions.</td></tr>';
-          console.error(error);
-        }
-      }
+      const $ = (id) => document.getElementById(id);
 
       function escapeHtml(value) {
-        return String(value)
+        return String(value == null ? '' : value)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -364,10 +700,618 @@
           .replace(/'/g, '&#039;');
       }
 
-      document.getElementById('admin-login-form').addEventListener('submit', loginAdmin);
+      function normalizeQuote(quote) {
+        if (!quote || typeof quote !== 'object') return quote;
+        return {
+          ...quote,
+          status: STATUS_LABELS[quote.status] ? quote.status : 'new',
+          notes: typeof quote.notes === 'string' ? quote.notes : '',
+        };
+      }
+
+      function formatDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString();
+      }
+
+      /* ---------- Panels ---------- */
+
+      function showLogin() {
+        $('login-panel').style.display = 'block';
+        $('admin-content').style.display = 'none';
+        $('logout-button').hidden = true;
+      }
+
+      function showAdmin() {
+        $('login-panel').style.display = 'none';
+        $('admin-content').style.display = 'block';
+        $('logout-button').hidden = false;
+      }
+
+      /* ---------- Network helpers ---------- */
+
+      async function fetchJson(url, options = {}) {
+        const response = await fetch(url, { credentials: 'same-origin', ...options });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) {
+          const error = new Error(data.error || 'Request failed. Please try again.');
+          error.status = response.status;
+          throw error;
+        }
+        return data;
+      }
+
+      async function loadQuotes(options = {}) {
+        const silent = Boolean(options.silent);
+        const body = $('submission-body');
+        if (!silent) {
+          body.innerHTML = '<tr><td colspan="6" class="empty">Loading quotes…</td></tr>';
+        }
+        try {
+          const data = await fetchJson('/api/contact');
+          allQuotes = (data.submissions || []).map(normalizeQuote);
+          showAdmin();
+          $('load-error').hidden = true;
+          renderAll();
+        } catch (error) {
+          if (error.status === 401) {
+            showLogin();
+            return;
+          }
+          console.error(error);
+          $('load-error-text').textContent = error.message || 'Failed to load quotes.';
+          $('load-error').hidden = false;
+          if (!allQuotes.length) {
+            body.innerHTML = '<tr><td colspan="6" class="empty">Failed to load quotes. Use Retry above.</td></tr>';
+          }
+        }
+      }
+
+      /* ---------- Filtering / rendering ---------- */
+
+      function getFilteredQuotes() {
+        let list = allQuotes.filter((quote) =>
+          deletedView ? quote.status === 'deleted' : quote.status !== 'deleted'
+        );
+
+        if (!deletedView) {
+          const statusValue = $('status-filter').value;
+          if (statusValue !== 'all') {
+            list = list.filter((quote) => quote.status === statusValue);
+          }
+        }
+
+        const serviceValue = $('service-filter').value;
+        if (serviceValue !== 'all') {
+          list = list.filter((quote) => quote.service === serviceValue);
+        }
+
+        const term = $('search-input').value.trim().toLowerCase();
+        if (term) {
+          list = list.filter((quote) =>
+            [quote.name, quote.email, quote.phone]
+              .map((value) => String(value || '').toLowerCase())
+              .join(' ')
+              .includes(term)
+          );
+        }
+
+        const direction = $('sort-select').value === 'oldest' ? 1 : -1;
+        list.sort((a, b) => direction * (new Date(a.receivedAt) - new Date(b.receivedAt)));
+        return list;
+      }
+
+      function actionsFor(quote) {
+        if (quote.status === 'deleted') return ['view', 'restore'];
+        const actions = ['view'];
+        if (quote.status === 'new') actions.push('accept', 'decline');
+        else if (quote.status === 'accepted') actions.push('start', 'decline');
+        else if (quote.status === 'in_progress') actions.push('complete');
+        actions.push('delete');
+        return actions;
+      }
+
+      function actionButtonsHtml(quote) {
+        return actionsFor(quote)
+          .map(
+            (action) =>
+              `<button type="button" class="btn ${ACTION_CLASSES[action]}" data-action="${action}" data-quote-id="${escapeHtml(quote.id)}">${ACTION_LABELS[action]}</button>`
+          )
+          .join('');
+      }
+
+      function renderSummaries() {
+        const active = allQuotes.filter((quote) => quote.status !== 'deleted');
+        const count = (status) => active.filter((quote) => quote.status === status).length;
+        $('count-total').textContent = active.length;
+        $('count-new').textContent = count('new');
+        $('count-accepted').textContent = count('accepted');
+        $('count-in-progress').textContent = count('in_progress');
+        $('count-completed').textContent = count('completed');
+        $('count-declined').textContent = count('declined');
+        const deletedCount = allQuotes.length - active.length;
+        $('deleted-toggle').textContent = `Deleted Quotes (${deletedCount})`;
+
+        const activeFilter = deletedView ? 'deleted' : $('status-filter').value;
+        document.querySelectorAll('[data-status-filter]').forEach((card) => {
+          card.setAttribute('aria-pressed', String(card.dataset.statusFilter === activeFilter));
+        });
+        $('status-filter').disabled = deletedView;
+        $('view-badge').textContent = deletedView ? `Deleted quotes (${deletedCount})` : 'Active quotes';
+      }
+
+      function renderRows(list) {
+        const body = $('submission-body');
+        if (!list.length) {
+          const message = !allQuotes.length
+            ? 'No quote requests yet. New submissions from the website will appear here.'
+            : deletedView
+              ? 'No deleted quotes.'
+              : 'No quotes match your search or filters.';
+          body.innerHTML = `<tr><td colspan="6" class="empty">${escapeHtml(message)}</td></tr>`;
+          return;
+        }
+
+        body.innerHTML = list
+          .map((quote) => {
+            const telHref = String(quote.phone || '').replace(/[^\d+]/g, '');
+            return `
+            <tr>
+              <td>${escapeHtml(formatDate(quote.receivedAt))}</td>
+              <td class="customer-cell">
+                <strong>${escapeHtml(quote.name || '—')}</strong><br />
+                <small><a href="mailto:${escapeHtml(quote.email || '')}">${escapeHtml(quote.email || '—')}</a></small>
+              </td>
+              <td class="phone-cell">${quote.phone ? `<a href="tel:${escapeHtml(telHref)}">${escapeHtml(quote.phone)}</a>` : '—'}</td>
+              <td>${escapeHtml(quote.service || '—')}</td>
+              <td><span class="status-badge status-${escapeHtml(quote.status)}">${escapeHtml(STATUS_LABELS[quote.status] || quote.status)}</span></td>
+              <td><div class="row-actions">${actionButtonsHtml(quote)}</div></td>
+            </tr>`;
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        renderSummaries();
+        const list = getFilteredQuotes();
+        $('result-count').textContent = `${list.length} quote${list.length === 1 ? '' : 's'} shown`;
+        renderRows(list);
+      }
+
+      function replaceQuote(updated) {
+        if (!updated || !updated.id) return;
+        const normalized = normalizeQuote(updated);
+        const index = allQuotes.findIndex((quote) => quote.id === normalized.id);
+        if (index === -1) {
+          allQuotes.push(normalized);
+        } else {
+          allQuotes[index] = normalized;
+        }
+      }
+
+      /* ---------- Messages / undo ---------- */
+
+      function showMessage(text, type, undoInfo) {
+        const box = $('dashboard-message');
+        $('dashboard-message-text').textContent = text;
+        box.className = `dashboard-message ${type}`;
+        box.hidden = false;
+        pendingUndo = undoInfo || null;
+        $('undo-button').hidden = !pendingUndo;
+        window.clearTimeout(undoTimer);
+        if (pendingUndo) {
+          undoTimer = window.setTimeout(hideMessage, 10000);
+        }
+      }
+
+      function hideMessage() {
+        $('dashboard-message').hidden = true;
+        pendingUndo = null;
+        window.clearTimeout(undoTimer);
+      }
+
+      async function undoLastAction() {
+        if (!pendingUndo) return;
+        const undo = pendingUndo;
+        hideMessage();
+        try {
+          let data;
+          if (undo.type === 'restore') {
+            data = await fetchJson(`/api/contact/${encodeURIComponent(undo.id)}/restore`, { method: 'POST' });
+          } else {
+            data = await fetchJson(`/api/contact/${encodeURIComponent(undo.id)}/status`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: undo.status }),
+            });
+          }
+          replaceQuote(data.quote);
+          renderAll();
+          showMessage('Undone.', 'success');
+        } catch (error) {
+          if (error.status === 401) showLogin();
+          showMessage(error.message || 'Undo failed. Please try again.', 'error');
+          renderAll();
+        }
+      }
+
+      /* ---------- Quote actions ---------- */
+
+      function setButtonsDisabled(quoteId, disabled) {
+        document.querySelectorAll('[data-quote-id]').forEach((button) => {
+          if (button.dataset.quoteId === quoteId) button.disabled = disabled;
+        });
+      }
+
+      async function runAction(quoteId, action) {
+        const quote = allQuotes.find((item) => item.id === quoteId);
+        if (!quote || busyId) return;
+        const prevStatus = quote.status;
+        busyId = quoteId;
+        setButtonsDisabled(quoteId, true);
+        hideMessage();
+
+        try {
+          let data;
+          if (action === 'delete') {
+            data = await fetchJson(`/api/contact/${encodeURIComponent(quoteId)}`, { method: 'DELETE' });
+          } else if (action === 'restore') {
+            data = await fetchJson(`/api/contact/${encodeURIComponent(quoteId)}/restore`, { method: 'POST' });
+          } else if (ACTION_STATUS[action]) {
+            data = await fetchJson(`/api/contact/${encodeURIComponent(quoteId)}/status`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: ACTION_STATUS[action] }),
+            });
+          } else {
+            return;
+          }
+
+          replaceQuote(data.quote);
+          if (currentQuoteId === quoteId) closeDetails();
+          renderAll();
+
+          const messages = {
+            accept: 'Quote accepted.',
+            start: 'Job started.',
+            complete: 'Quote marked as completed.',
+            decline: 'Quote declined.',
+            delete: 'Quote deleted. It can be restored from Deleted Quotes.',
+            restore: 'Quote restored.',
+          };
+          let undoInfo = null;
+          if (action === 'delete') undoInfo = { type: 'restore', id: quoteId };
+          else if (action === 'accept' || action === 'decline') undoInfo = { type: 'status', id: quoteId, status: prevStatus };
+          showMessage(messages[action] || 'Quote updated.', 'success', undoInfo);
+        } catch (error) {
+          if (error.status === 401) showLogin();
+          showMessage(error.message || 'Action failed. Please try again.', 'error');
+          renderAll();
+        } finally {
+          busyId = null;
+          setButtonsDisabled(quoteId, false);
+        }
+      }
+
+      function handleAction(quoteId, action) {
+        if (action === 'view') {
+          openDetails(quoteId);
+          return;
+        }
+        const quote = allQuotes.find((item) => item.id === quoteId);
+        if (!quote) return;
+        const name = quote.name || 'this customer';
+
+        if (action === 'decline') {
+          openConfirm(`Decline the quote from ${name}? You can move it back to New later if needed.`, () =>
+            runAction(quoteId, 'decline')
+          );
+          return;
+        }
+        if (action === 'delete') {
+          openConfirm(
+            `Delete the quote from ${name}? It will move to Deleted Quotes and can be restored — the original request is preserved.`,
+            () => runAction(quoteId, 'delete')
+          );
+          return;
+        }
+        runAction(quoteId, action);
+      }
+
+      /* ---------- Details modal ---------- */
+
+      function trapTab(event, panel) {
+        const focusable = [...panel.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')].filter(
+          (el) => !el.disabled && el.offsetParent !== null
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      function openModal(overlayId) {
+        lastFocusedElement = document.activeElement;
+        $(overlayId).hidden = false;
+      }
+
+      function closeModal(overlayId) {
+        $(overlayId).hidden = true;
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      function openDetails(quoteId) {
+        const quote = allQuotes.find((item) => item.id === quoteId);
+        if (!quote) return;
+        currentQuoteId = quoteId;
+
+        $('details-title').textContent = `Quote from ${quote.name || 'Customer'}`;
+        const badge = $('details-badge');
+        badge.className = `status-badge status-${quote.status}`;
+        badge.textContent = STATUS_LABELS[quote.status] || quote.status;
+
+        $('details-name').textContent = quote.name || '—';
+        const emailLink = $('details-email');
+        emailLink.textContent = quote.email || '—';
+        emailLink.href = quote.email ? `mailto:${quote.email}` : '#';
+        const phoneLink = $('details-phone');
+        phoneLink.textContent = quote.phone || '—';
+        phoneLink.href = quote.phone ? `tel:${String(quote.phone).replace(/[^\d+]/g, '')}` : '#';
+
+        $('details-service').textContent = quote.service || '—';
+        $('details-received').textContent = formatDate(quote.receivedAt);
+        $('details-updated').textContent = formatDate(quote.updatedAt || quote.receivedAt);
+        $('details-message-text').textContent = quote.message || 'No message provided.';
+        $('details-notes').value = quote.notes || '';
+        const notesStatus = $('notes-status');
+        notesStatus.textContent = '';
+        notesStatus.className = 'notes-status';
+
+        $('details-actions').innerHTML = actionsFor(quote)
+          .filter((action) => action !== 'view')
+          .map(
+            (action) =>
+              `<button type="button" class="btn ${ACTION_CLASSES[action]}" data-action="${action}" data-quote-id="${escapeHtml(quote.id)}">${ACTION_LABELS[action]}</button>`
+          )
+          .join('');
+
+        openModal('details-modal');
+        $('details-close').focus();
+      }
+
+      function closeDetails() {
+        if ($('details-modal').hidden) return;
+        currentQuoteId = null;
+        closeModal('details-modal');
+      }
+
+      async function saveNotes() {
+        if (!currentQuoteId || busyId) return;
+        const quoteId = currentQuoteId;
+        const button = $('save-notes');
+        const status = $('notes-status');
+        button.disabled = true;
+        status.textContent = 'Saving notes…';
+        status.className = 'notes-status';
+        try {
+          const data = await fetchJson(`/api/contact/${encodeURIComponent(quoteId)}/notes`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ notes: $('details-notes').value }),
+          });
+          replaceQuote(data.quote);
+          const updated = allQuotes.find((item) => item.id === quoteId);
+          if (updated) {
+            $('details-notes').value = updated.notes || '';
+            $('details-updated').textContent = formatDate(updated.updatedAt || updated.receivedAt);
+          }
+          status.textContent = 'Notes saved.';
+          status.className = 'notes-status success';
+          renderSummaries();
+        } catch (error) {
+          if (error.status === 401) {
+            closeDetails();
+            showLogin();
+            return;
+          }
+          status.textContent = error.message || 'Failed to save notes.';
+          status.className = 'notes-status error';
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      /* ---------- Confirm modal ---------- */
+
+      function openConfirm(message, onConfirm) {
+        $('confirm-message').textContent = message;
+        confirmCallback = onConfirm;
+        openModal('confirm-modal');
+        $('confirm-cancel').focus();
+      }
+
+      function closeConfirm() {
+        confirmCallback = null;
+        closeModal('confirm-modal');
+      }
+
+      /* ---------- CSV export ---------- */
+
+      function csvEscape(value) {
+        return `"${String(value == null ? '' : value).replace(/"/g, '""')}"`;
+      }
+
+      function exportCsv() {
+        const rows = getFilteredQuotes();
+        if (!rows.length) {
+          showMessage('No quotes match the current filters to export.', 'error');
+          return;
+        }
+        const header = ['Received', 'Name', 'Email', 'Phone', 'Service', 'Status', 'Message'];
+        const lines = [
+          header.map(csvEscape).join(','),
+          ...rows.map((quote) =>
+            [
+              quote.receivedAt || '',
+              quote.name || '',
+              quote.email || '',
+              quote.phone || '',
+              quote.service || '',
+              STATUS_LABELS[quote.status] || quote.status,
+              quote.message || '',
+            ]
+              .map(csvEscape)
+              .join(',')
+          ),
+        ];
+        const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        link.href = url;
+        link.download = `pure-cleaning-quotes-${deletedView ? 'deleted' : 'filtered'}-${dateStamp}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showMessage(`Exported ${rows.length} quote${rows.length === 1 ? '' : 's'} to CSV. Internal notes are not included.`, 'success');
+      }
+
+      /* ---------- Auth (existing flow preserved) ---------- */
+
+      async function loginAdmin(event) {
+        event.preventDefault();
+        const input = $('admin-password');
+        const status = $('login-status');
+        const button = $('login-button');
+        const password = input.value.trim();
+
+        button.disabled = true;
+        status.textContent = 'Checking password...';
+        status.style.color = 'var(--muted)';
+
+        try {
+          const data = await fetchJson('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password }),
+          });
+          status.textContent = data.message || 'Login successful.';
+          status.style.color = 'var(--primary-dark)';
+          showAdmin();
+          loadQuotes();
+        } catch (error) {
+          status.textContent = error.message || 'Incorrect password.';
+          status.style.color = '#b42318';
+          input.focus();
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function logoutAdmin() {
+        try {
+          await fetchJson('/api/admin/logout', { method: 'POST' });
+        } catch (error) {
+          // Session cookie is cleared server-side on success; either way, return to login view.
+          console.error(error);
+        }
+        allQuotes = [];
+        closeDetails();
+        $('admin-password').value = '';
+        $('login-status').textContent = '';
+        showLogin();
+        $('admin-password').focus();
+      }
+
+      /* ---------- Events ---------- */
+
+      $('admin-login-form').addEventListener('submit', loginAdmin);
+      $('logout-button').addEventListener('click', logoutAdmin);
+      $('retry-button').addEventListener('click', () => loadQuotes());
+
+      $('search-input').addEventListener('input', renderAll);
+      $('service-filter').addEventListener('change', renderAll);
+      $('sort-select').addEventListener('change', renderAll);
+      $('status-filter').addEventListener('change', () => {
+        if (deletedView) {
+          deletedView = false;
+          $('deleted-toggle').setAttribute('aria-pressed', 'false');
+        }
+        renderAll();
+      });
+
+      $('deleted-toggle').addEventListener('click', () => {
+        deletedView = !deletedView;
+        $('deleted-toggle').setAttribute('aria-pressed', String(deletedView));
+        renderAll();
+      });
+
+      $('summary-grid').addEventListener('click', (event) => {
+        const card = event.target.closest('[data-status-filter]');
+        if (!card) return;
+        deletedView = false;
+        $('deleted-toggle').setAttribute('aria-pressed', 'false');
+        $('status-filter').value = card.dataset.statusFilter;
+        renderAll();
+      });
+
+      $('export-csv').addEventListener('click', exportCsv);
+      $('undo-button').addEventListener('click', undoLastAction);
+
+      $('submission-body').addEventListener('click', (event) => {
+        const button = event.target.closest('[data-action]');
+        if (!button || button.disabled) return;
+        handleAction(button.dataset.quoteId, button.dataset.action);
+      });
+
+      $('details-actions').addEventListener('click', (event) => {
+        const button = event.target.closest('[data-action]');
+        if (!button || button.disabled) return;
+        handleAction(button.dataset.quoteId, button.dataset.action);
+      });
+
+      $('details-close').addEventListener('click', closeDetails);
+      $('save-notes').addEventListener('click', saveNotes);
+
+      $('confirm-yes').addEventListener('click', () => {
+        const callback = confirmCallback;
+        closeConfirm();
+        if (callback) callback();
+      });
+      $('confirm-cancel').addEventListener('click', closeConfirm);
+
+      [$('details-modal'), $('confirm-modal')].forEach((overlay) => {
+        overlay.addEventListener('click', (event) => {
+          if (event.target === overlay) {
+            if (overlay.id === 'confirm-modal') closeConfirm();
+            else closeDetails();
+          }
+        });
+        overlay.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            if (overlay.id === 'confirm-modal') closeConfirm();
+            else closeDetails();
+          } else if (event.key === 'Tab') {
+            trapTab(event, overlay.querySelector('.modal-panel'));
+          }
+        });
+      });
+
       showLogin();
-      loadSubmissions();
-      setInterval(loadSubmissions, 15000);
+      loadQuotes();
+      setInterval(() => {
+        if (!$('details-modal').hidden || !$('confirm-modal').hidden) return;
+        loadQuotes({ silent: true });
+      }, 15000);
     </script>
   </body>
 </html>

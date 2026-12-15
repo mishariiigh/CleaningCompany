@@ -7,7 +7,7 @@ Pure Cleaning offers residential cleaning, commercial cleaning, deep cleaning, m
 ## Project overview
 - Public marketing website at `/`
 - Quote request form at `/` and API endpoint `POST /api/contact`
-- Admin dashboard at `/admin` to review saved submissions
+- Admin dashboard at `/admin` for managing saved quote requests (status workflow, internal notes, search/filters, CSV export)
 - Health endpoint at `GET /api/health`
 - Data storage in `data/submissions.json`
 
@@ -17,7 +17,7 @@ Pure Cleaning offers residential cleaning, commercial cleaning, deep cleaning, m
 - Submission persistence to JSON storage
 - SMTP email fallback when configured
 - Local demo mode for development without email credentials
-- Admin dashboard for viewing received requests
+- Admin dashboard for managing quote requests through their lifecycle: new → accepted → in progress → completed, with decline, soft-delete/restore, internal notes, summary counts, search/filters, and CSV export (internal notes are never included in exports)
 
 ## Tech stack
 - Node.js
