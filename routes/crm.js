@@ -1,0 +1,55 @@
+const express = require('express');
+const { getAdminConfig, isValidAdminSession } = require('../utils/adminSession');
+const crm = require('../controllers/crmController');
+
+const router = express.Router();
+
+function requireAdmin(req, res, next) {
+  const adminConfig = getAdminConfig();
+  if (!adminConfig) {
+    return res.status(503).json({ ok: false, error: 'Admin login is not configured.' });
+  }
+
+  if (isValidAdminSession(req.headers.cookie, adminConfig.secret)) {
+    return next();
+  }
+
+  return res.status(401).json({ ok: false, error: 'Unauthorized.' });
+}
+
+router.get('/overview', requireAdmin, crm.getOverview);
+router.get('/calendar', requireAdmin, crm.getCalendar);
+
+router.get('/customers', requireAdmin, crm.listCustomers);
+router.post('/customers', requireAdmin, crm.createCustomer);
+router.get('/customers/:id', requireAdmin, crm.getCustomer);
+router.patch('/customers/:id', requireAdmin, crm.updateCustomer);
+
+router.post('/leads/from-submission/:submissionId', requireAdmin, crm.convertSubmissionToLead);
+router.get('/leads', requireAdmin, crm.listLeads);
+router.post('/leads', requireAdmin, crm.createLead);
+router.get('/leads/:id', requireAdmin, crm.getLead);
+router.patch('/leads/:id', requireAdmin, crm.updateLead);
+router.post('/leads/:id/status', requireAdmin, crm.updateLeadStatus);
+router.post('/leads/:id/convert-to-quote', requireAdmin, crm.convertLeadToQuote);
+
+router.get('/quotes', requireAdmin, crm.listQuotes);
+router.post('/quotes', requireAdmin, crm.createQuote);
+router.get('/quotes/:id', requireAdmin, crm.getQuote);
+router.patch('/quotes/:id', requireAdmin, crm.updateQuote);
+router.post('/quotes/:id/status', requireAdmin, crm.updateQuoteStatus);
+router.post('/quotes/:id/convert-to-job', requireAdmin, crm.convertQuoteToJob);
+
+router.get('/jobs', requireAdmin, crm.listJobs);
+router.post('/jobs', requireAdmin, crm.createJob);
+router.get('/jobs/:id', requireAdmin, crm.getJob);
+router.patch('/jobs/:id', requireAdmin, crm.updateJob);
+router.post('/jobs/:id/status', requireAdmin, crm.updateJobStatus);
+router.post('/jobs/:id/reschedule', requireAdmin, crm.rescheduleJob);
+
+router.get('/payments', requireAdmin, crm.listPayments);
+router.post('/payments', requireAdmin, crm.createPayment);
+router.get('/payments/:id', requireAdmin, crm.getPayment);
+router.patch('/payments/:id', requireAdmin, crm.updatePayment);
+
+module.exports = router;
