@@ -6,6 +6,41 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
+// Mobile navigation toggle
+const navToggle = document.querySelector('.nav-toggle');
+const mainNav = document.getElementById('main-nav');
+
+if (navToggle && mainNav) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  });
+
+  mainNav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open navigation menu');
+    }
+  });
+}
+
+// Pre-select a service when arriving from a service card (/?service=...#contact)
+if (form) {
+  const serviceParam = new URLSearchParams(window.location.search).get('service');
+  const serviceSelect = form.querySelector('select[name="service"]');
+
+  if (serviceParam && serviceSelect) {
+    const matchingOption = Array.from(serviceSelect.options).find(
+      (option) => option.value === serviceParam
+    );
+    if (matchingOption) {
+      serviceSelect.value = matchingOption.value;
+    }
+  }
+}
+
 function setStatus(message, type) {
   if (!statusBox) return;
   statusBox.textContent = message;
@@ -20,6 +55,7 @@ if (form) {
     const payload = Object.fromEntries(formData.entries());
 
     const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton ? submitButton.textContent : '';
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = 'Sending...';
@@ -52,7 +88,7 @@ if (form) {
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = 'Send my quote request';
+        submitButton.textContent = originalButtonText;
       }
     }
   });

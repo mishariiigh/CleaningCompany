@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-const ADMIN_SESSION_NAME = 'eagle_admin_session';
+const ADMIN_SESSION_NAME = 'pure_admin_session';
 
 function getAdminConfig() {
   const password = process.env.ADMIN_PASSWORD;

@@ -3,77 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Services | Eagle Cleaning Co.</title>
-    <meta name="description" content="Explore cleaning plans for residential, commercial, deep cleaning, move-in/move-out, and recurring service packages." />
+    <meta name="theme-color" content="#123B5D" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Services | Pure Cleaning" />
+    <meta
+      property="og:description"
+      content="Explore Pure Cleaning's services: residential and commercial cleaning, deep cleaning, move in/out cleaning, and flexible recurring plans."
+    />
+    <title>Services | Pure Cleaning</title>
+    <meta
+      name="description"
+      content="Explore Pure Cleaning's services: residential and commercial cleaning, deep cleaning, move in/out cleaning, and flexible recurring plans. Request a free quote."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <style>
-      .page-hero {
-        padding: 5rem 0 3rem;
-        background: linear-gradient(135deg, rgba(13,122,93,0.06), rgba(255,255,255,0.97));
-      }
-      .page-hero h1 {
-        font-size: clamp(2.5rem, 5vw, 4rem);
-        line-height: 1.08;
-        letter-spacing: -0.05em;
-        margin: 0 0 1rem;
-      }
-      .service-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-      }
-      .service-detail {
-        background: #fff;
-        border: 1px solid #dfe9e2;
-        border-radius: 22px;
-        padding: 2rem;
-        box-shadow: 0 18px 35px rgba(14, 20, 18, 0.05);
-      }
-      .service-detail h3 {
-        margin: 0 0 0.8rem;
-        font-size: 1.4rem;
-      }
-      .service-detail p {
-        color: #5d6e68;
-        margin: 0;
-      }
-      .cta-panel {
-        background: linear-gradient(135deg, #0d7a5d, #0b5f4c);
-        color: #fff;
-        border-radius: 22px;
-        padding: 2rem;
-        margin-top: 2rem;
-      }
-      @media (max-width: 820px) {
-        .service-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header class="site-header">
       <div class="container nav-wrap">
-        <div class="brand" aria-label="Eagle Cleaning Co. home">
-          <span class="brand-mark">EC</span>
-          <div>
-            <strong>Eagle Cleaning Co.</strong>
-            <small>Fresh spaces, stress-free living</small>
-          </div>
-        </div>
-        <nav class="main-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Pure Cleaning home">
+          <img class="brand-logo-img" src="logo.svg" alt="Pure Cleaning logo" width="420" height="112" />
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
           <a href="/">Home</a>
+          <a href="/services" aria-current="page">Services</a>
           <a href="/about">About</a>
-          <a href="/services">Services</a>
-          <a href="/#contact" class="nav-cta">Free Quote</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/#contact" class="nav-cta">Get a Free Quote</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="page-hero">
         <div class="container">
           <p class="eyebrow">Our services</p>
@@ -84,55 +63,160 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="container service-grid">
-          <article class="service-detail">
-            <div class="icon">🏠</div>
-            <h3>Residential Cleaning</h3>
-            <p>Routine home cleaning that keeps your living spaces fresh, organized, and comfortable for daily life.</p>
-          </article>
-          <article class="service-detail">
-            <div class="icon">🏢</div>
-            <h3>Commercial Cleaning</h3>
-            <p>Professional cleaning for offices, shops, workspaces, and shared business environments that need dependable upkeep.</p>
-          </article>
-          <article class="service-detail">
-            <div class="icon">✨</div>
-            <h3>Deep Cleaning</h3>
-            <p>Detailed cleaning for high-touch surfaces, built-up grime, and spaces that need a more intensive reset.</p>
-          </article>
-          <article class="service-detail">
-            <div class="icon">📦</div>
-            <h3>Move In / Move Out</h3>
-            <p>Thorough cleaning before move-in, after move-out, and during turnover to help properties feel refreshed and ready.</p>
-          </article>
-          <article class="service-detail">
-            <div class="icon">📅</div>
-            <h3>Recurring Plans</h3>
-            <p>Weekly, bi-weekly, and monthly arrangements designed for consistency, convenience, and long-term care.</p>
-          </article>
-          <article class="service-detail">
-            <div class="icon">🧼</div>
-            <h3>Custom Cleaning</h3>
-            <p>Tailored service packages built around your property, schedule, and the exact needs you want addressed.</p>
-          </article>
-        </div>
+      <section class="section" style="padding-top: 1rem;">
+        <div class="container">
+          <div class="service-detail-grid">
+            <article class="service-detail">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=70"
+                alt="Bright, freshly cleaned living room in a home"
+                width="900"
+                height="675"
+                loading="lazy"
+              />
+              <div class="service-detail-body">
+                <h3>Residential Cleaning</h3>
+                <p>Routine home cleaning that keeps your living spaces fresh, organized, and comfortable for daily life.</p>
+                <a class="service-link" href="/?service=Residential%20Cleaning#contact">
+                  Request this service <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
 
-        <div class="container cta-panel">
-          <h2 style="margin-top:0;">Need a quote for your space?</h2>
-          <p style="margin-bottom:1.5rem; color: rgba(255,255,255,0.82);">Tell us what you need and we’ll recommend the best service plan for you.</p>
-          <a class="button secondary" href="/#contact" style="background:#fff; color:#0d201b; border:none;">Request a free quote</a>
+            <article class="service-detail">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=70"
+                alt="Clean, bright modern office workspace"
+                width="900"
+                height="675"
+                loading="lazy"
+              />
+              <div class="service-detail-body">
+                <h3>Commercial Cleaning</h3>
+                <p>Professional cleaning for offices, shops, workspaces, and shared business environments that need dependable upkeep.</p>
+                <a class="service-link" href="/?service=Commercial%20Cleaning#contact">
+                  Request this service <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-detail">
+              <img
+                src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=900&q=70"
+                alt="Spray bottle and cloth being used for a detailed deep clean"
+                width="900"
+                height="675"
+                loading="lazy"
+              />
+              <div class="service-detail-body">
+                <h3>Deep Cleaning</h3>
+                <p>Detailed cleaning for high-touch surfaces, built-up grime, and spaces that need a more intensive reset.</p>
+                <a class="service-link" href="/?service=Deep%20Cleaning#contact">
+                  Request this service <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-detail">
+              <img
+                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=70"
+                alt="Empty, bright apartment ready for move in"
+                width="900"
+                height="675"
+                loading="lazy"
+              />
+              <div class="service-detail-body">
+                <h3>Move In / Move Out</h3>
+                <p>Thorough cleaning before move-in, after move-out, and during turnover to help properties feel refreshed and ready.</p>
+                <a class="service-link" href="/?service=Move%20In%20%2F%20Move%20Out#contact">
+                  Request this service <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-detail">
+              <img
+                src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=900&q=70"
+                alt="Professional cleaning supplies neatly arranged"
+                width="900"
+                height="675"
+                loading="lazy"
+              />
+              <div class="service-detail-body">
+                <h3>Recurring Plan</h3>
+                <p>Weekly, bi-weekly, and monthly arrangements designed for consistency, convenience, and long-term care.</p>
+                <a class="service-link" href="/?service=Recurring%20Plan#contact">
+                  Request this service <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-detail">
+              <div class="service-detail-body" style="grid-column: 1 / -1;">
+                <h3>Not sure which service fits?</h3>
+                <p>Every quote considers your property size, service type, frequency, and any special requests you want included. Tell us about your space and we will recommend the right plan.</p>
+                <a class="service-link" href="/#contact">
+                  Request a free quote <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="cta-panel">
+            <div>
+              <h2>Need a quote for your space?</h2>
+              <p>Tell us what you need and we’ll recommend the best service plan for you.</p>
+            </div>
+            <a class="button primary" href="/#contact">Get a Free Quote</a>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-wrap">
-        <p>© <span id="year"></span> Eagle Cleaning Co. All rights reserved.</p>
-        <div class="footer-links">
-          <a href="/">Home</a>
-          <a href="/about">About</a>
-          <a href="mailto:mishariiigh@hotmail.com">mishariiigh@hotmail.com</a>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand footer-logo-chip" href="/" aria-label="Pure Cleaning home">
+              <img class="brand-logo-img" src="logo.svg" alt="Pure Cleaning logo" width="420" height="112" />
+            </a>
+            <p>Professional cleaning services designed to make your home and workspace feel fresh, spotless, and welcoming.</p>
+          </div>
+
+          <nav class="footer-col" aria-label="Footer navigation">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/#faq">FAQ</a></li>
+              <li><a href="/#contact">Get a Free Quote</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Service links">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="/?service=Residential%20Cleaning#contact">Residential Cleaning</a></li>
+              <li><a href="/?service=Commercial%20Cleaning#contact">Commercial Cleaning</a></li>
+              <li><a href="/?service=Deep%20Cleaning#contact">Deep Cleaning</a></li>
+              <li><a href="/?service=Move%20In%20%2F%20Move%20Out#contact">Move In / Move Out</a></li>
+              <li><a href="/?service=Recurring%20Plan#contact">Recurring Plan</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <ul class="footer-contact">
+              <li><a href="mailto:mishariiigh@hotmail.com">mishariiigh@hotmail.com</a></li>
+              <li><a href="tel:+16475550148">(647) 555-0148</a></li>
+              <li>Mon–Sat • 8am–6pm</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p style="margin: 0;">© <span id="year"></span> Pure Cleaning. All rights reserved.</p>
           <a href="/admin">Admin</a>
         </div>
       </div>

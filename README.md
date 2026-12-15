@@ -1,6 +1,8 @@
-# Clean Eagle
+# Pure Cleaning
 
 A production-style cleaning company website and quote intake system built with Node.js, Express, and a static front-end. It includes a polished landing page, quote request form, and a simple admin dashboard for reviewing submissions.
+
+Pure Cleaning offers residential cleaning, commercial cleaning, deep cleaning, move in/out cleaning, and recurring plans.
 
 ## Project overview
 - Public marketing website at `/`
